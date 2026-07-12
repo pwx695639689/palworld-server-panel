@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>帕鲁服务器控制台</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PALWORLD DEDICATED SERVER</p>
+      <h1>帕鲁服务器控制台</h1>
+    </div>
+    <div class="status-wrap">
+      <span id="service-status" class="status pending"><i></i>检查中</span>
+      <button id="refresh-button" class="icon-button" type="button" title="刷新">↻</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="设置分类">
+    <button class="tab active" data-tab="basic" type="button">基础</button>
+    <button class="tab" data-tab="rates" type="button">倍率</button>
+    <button class="tab" data-tab="world" type="button">世界</button>
+    <button class="tab" data-tab="performance" type="button">性能</button>
+    <button class="tab" data-tab="advanced" type="button">更多参数</button>
+    <button class="tab" data-tab="maintenance" type="button">维护</button>
+  </nav>
+
+  <main>
+    <section class="preset-strip" aria-labelledby="preset-title">
+      <div>
+        <p class="section-kicker">QUICK PRESETS</p>
+        <h2 id="preset-title">玩法预设</h2>
+        <p>只修改玩法参数，确认后仍需点击“保存并重启”。</p>
+      </div>
+      <div class="preset-options" role="group" aria-label="玩法预设">
+        <button type="button" data-preset="vanilla"><strong>原版</strong><span>官方基础节奏</span></button>
+        <button type="button" data-preset="friends" class="recommended"><strong>好友服</strong><span>适度减肝，推荐</span></button>
+        <button type="button" data-preset="fast"><strong>快速成长</strong><span>更快体验内容</span></button>
+      </div>
+    </section>
+    <form id="settings-form">
+      <section class="panel active" data-panel="basic">
+        <div class="section-heading">
+          <div><p class="section-kicker">IDENTITY</p><h2>服务器与连接</h2></div>
+          <span class="count">6 项</span>
+        </div>
+        <div class="form-grid">
+          <label class="field wide"><span>服务器名称</span><input name="ServerName" type="text" maxlength="80"></label>
+          <label class="field wide"><span>服务器描述</span><input name="ServerDescription" type="text" maxlength="200"></label>
+          <label class="field"><span>加入密码</span><div class="password-field"><input name="ServerPassword" type="password" maxlength="64"><button class="reveal" type="button" title="显示或隐藏密码">◉</button></div></label>
+          <label class="field"><span>管理员密码</span><div class="password-field"><input name="AdminPassword" type="password" maxlength="64"><button class="reveal" type="button" title="显示或隐藏密码">◉</button></div></label>
+          <div class="field numeric-field" data-field="ServerPlayerMaxNum">
+            <div class="field-title"><span>最大玩家数</span><span class="range-badge">范围 1–32</span></div>
+            <p class="field-help">服务器同时在线人数上限。</p>
+            <div class="range-wrap"><input class="range-input" data-range="ServerPlayerMaxNum" type="range" min="1" max="32" step="1" aria-label="最大玩家数滑块"><div class="range-labels"><span>1</span><span>32</span></div></div>
+            <input class="number-input" name="ServerPlayerMaxNum" type="number" min="1" max="32" step="1" required aria-label="最大玩家数精确值">
+          </div>
+          <label class="field"><span>跨平台</span><select name="CrossplayPlatforms"><option value="(Steam,Xbox,PS5,Mac)">全部平台</option><option value="(Steam)">仅 Steam</option></select></label>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="rates">
+        <div class="section-heading"><div><p class="section-kicker">BALANCE</p><h2>成长与资源倍率</h2></div><span class="count">14 项</span></div>
+        <div class="legend"><span><i class="legend-default"></i>原版值</span><span><i class="legend-recommended"></i>好友服建议</span><span>拖动后仍可在数字框精确输入</span></div>
+        <div class="form-grid" id="rates-grid"></div>
+      </section>
+
+      <section class="panel" data-panel="world">
+        <div class="section-heading"><div><p class="section-kicker">WORLD RULES</p><h2>世界规则</h2></div><span class="count">17 项</span></div>
+        <div class="legend"><span><i class="legend-default"></i>原版值</span><span><i class="legend-recommended"></i>好友服建议</span></div>
+        <div class="form-grid" id="world-grid"></div>
+      </section>
+
+      <section class="panel" data-panel="performance">
+        <div class="section-heading"><div><p class="section-kicker">CAPACITY</p><h2>基地与性能</h2></div><span class="count">9 项</span></div>
+        <div class="notice">这里显示的是面板允许的安全范围。官方明确：每公会基地最多 10 个、每基地工作帕鲁最多 50 个；提高生成量、基地和工作帕鲁数量会增加服务器负载。</div>
+        <div class="form-grid" id="performance-grid"></div>
+      </section>
+
+      <section class="panel" data-panel="advanced">
+        <div class="section-heading"><div><p class="section-kicker">ALL SETTINGS</p><h2>更多服务器参数</h2></div><span id="advanced-count" class="count">读取中</span></div>
+        <div class="danger-notice">RCON、REST API、端口和身份验证属于高风险网络设置。不了解用途时请保持当前值，启用前应先配置云安全组和访问控制。</div>
+        <label class="advanced-search"><span>搜索参数</span><input id="advanced-search" type="search" placeholder="输入中文说明或参数名"></label>
+        <div id="advanced-groups"></div>
+      </section>
+
+      <section class="panel" data-panel="maintenance">
+        <div class="section-heading"><div><p class="section-kicker">OPERATIONS</p><h2>维护与恢复</h2></div></div>
+        <div class="maintenance-grid">
+          <div class="maintenance-block">
+            <div class="block-heading"><h3>配置备份</h3><button id="reload-backups" class="quiet-button" type="button">刷新</button></div>
+            <div id="backups" class="backup-list"></div>
+          </div>
+          <div class="maintenance-block logs-block">
+            <div class="block-heading"><h3>最近日志</h3><button id="reload-logs" class="quiet-button" type="button">刷新</button></div>
+            <pre id="logs">正在读取...</pre>
+          </div>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <footer class="actionbar">
+    <div id="change-state"><strong>没有未保存的修改</strong><span>最后读取：--</span></div>
+    <div class="actions">
+      <button id="restart-button" class="secondary-button" type="button">重启服务</button>
+      <button id="save-button" class="primary-button" type="submit" form="settings-form">保存并重启</button>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="confirm-dialog">
+    <h3 id="dialog-title">确认操作</h3>
+    <p id="dialog-copy"></p>
+    <div id="dialog-details" class="dialog-details"></div>
+    <div class="dialog-actions"><button id="dialog-cancel" class="secondary-button" type="button">取消</button><button id="dialog-confirm" class="danger-button" type="button">确认</button></div>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
