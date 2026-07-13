@@ -20,7 +20,7 @@ sudo test -f /opt/palworld/server/Pal/Saved/Config/LinuxServer/PalWorldSettings.
 ## 2. 下载项目
 
 ```bash
-git clone https://github.com/pwx695639689/palworld-server-panel.git
+git clone https://github.com/Pugelababy6956/palworld-server-panel.git
 cd palworld-server-panel
 ```
 

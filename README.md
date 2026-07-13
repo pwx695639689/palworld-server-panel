@@ -31,7 +31,7 @@
 在 Palworld 服务器上执行：
 
 ```bash
-git clone https://github.com/pwx695639689/palworld-server-panel.git
+git clone https://github.com/Pugelababy6956/palworld-server-panel.git
 cd palworld-server-panel
 sudo bash scripts/install.sh
 ```
